@@ -1,0 +1,9 @@
+[
+  {
+    "supplierId": "f0b7d4f3-7e0d-4440-bc88-e953db19fc04",
+    "name": "Test Supplier",
+    "email": "test@example.com",
+    "phone": "0484000000",
+    "address": "Kochi"
+  }
+]
