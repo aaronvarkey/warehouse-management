@@ -1,0 +1,17 @@
+[
+  {
+    "purchaseOrderId": "679eff87-5d0d-481c-b9d6-848c6a72d130",
+    "supplierId": "f0b7d4f3-7e0d-4440-bc88-e953db19fc04",
+    "items": [
+      {
+        "productId": "P101",
+        "quantity": 50,
+        "unitPrice": 300,
+        "receivedQuantity": 0
+      }
+    ],
+    "status": "pending",
+    "totalAmount": 15000,
+    "orderDate": "2026-12-25T09:21:31.984Z"
+  }
+]
