@@ -1,3 +1,4 @@
+const events = require('../events/inventoryEvents');
 const express = require('express');
 const crypto = require('crypto');
 const router = express.Router();
@@ -57,6 +58,7 @@ router.post('/', async (req, res) => {
     };
     purchaseOrderRecord.push(newPurchaseOrder);
     await writeData('purchaseOrders', purchaseOrderRecord);
+    events.emit('purchaseOrderCreated', newPurchaseOrder);
     return res.status(201).json(newPurchaseOrder);
 });
 
@@ -147,6 +149,7 @@ router.patch('/:id/receive', async (req, res) => {
 
     await writeData('purchaseOrders', purchaseOrderRecord);
 
+    events.emit('stockReceived', { purchaseOrderId: id, warehouseId, items });
     return res.status(200).json(purchaseOrder);
 
 });

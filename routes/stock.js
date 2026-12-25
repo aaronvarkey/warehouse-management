@@ -1,3 +1,4 @@
+const events = require('../events/inventoryEvents');
 const express = require('express');
 const crypto = require('crypto');
 const router = express.Router();
@@ -116,6 +117,7 @@ router.post('/transfers', async (req, res) => {
     }
 
     await writeData('stock', stocksRecord);
+    events.emit('stockTransferred', { productId, sourceWarehouseId, destinationWarehouseId, quantity });
     return res.status(200).json({ source: sourceStock, destination: destStock });
 
 });
