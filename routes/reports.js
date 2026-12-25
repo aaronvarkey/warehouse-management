@@ -1,3 +1,4 @@
+const events = require('../events/inventoryEvents');
 const { totalStock } = require('../utils/inventoryCalculator');
 const express = require('express');
 const { readData } = require('../utils/store');
@@ -13,6 +14,7 @@ router.get('/low-stock', async (req, res) => {
 
         if (total < product.reorderLevel) {
             lowStock.push({ product, availableStock: total, reorderLevel: product.reorderLevel });
+            events.emit('lowStockDetected', lowStock[lowStock.length - 1]);
         }
     }
 
